@@ -24,6 +24,30 @@
           "value": "本题询问是否能用同一个常数约束所有有限区间序在各自局部实现族中的元素平均出现次数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty ground set has relative dimension zero and a zero-cost witness. Singleton coverage is mandatory, equality supplies the diagonal, and touching or overlapping distinct intervals are incomparable.",
+        "correspondence": {
+          "conclusion": "A single nonnegative real upper bound must suffice for every eligible order. This is expressed by a local realizer whose total length is at most that bound times the size of the order.",
+          "correspondence": "Finite relabeling by cardinality preserves the inputs. A duplicate-free list gives the index order of its induced domain, and on nonempty orders the witness inequality is equivalent to bounding the minimum relative frequency.",
+          "definitions": "The source definitions cover finite induced subposets, partial linear extensions, pair-covering local realizers, and the least average number of occurrences. The interval representation uses proper closed real intervals with strict separation for distinct comparable elements.",
+          "hypotheses": "Finite cardinality and the three partial order axioms determine the domain. The existence of a proper interval representation is the only family hypothesis.",
+          "reviewer": "site-review-eKSYBLkilNVJ51ZR6Jo2SenGVKdqzlydQkWrVtc2HNg",
+          "scope": "The proposition is the affirmative direction of the full independent Question One. The canonical-order theorem, the dense-order lemma and the question on connected cover-graph blocks have different scopes.",
+          "source_statement": "Section Four, Question One, page nine asks whether relative dimension is bounded for the family of all interval orders. The source version is the September 2026 first preprint."
+        },
+        "dependencies": "The Lean text imports Mathlib and states one proposition using standard finite index types, lists, finite sets and real arithmetic. The correspondence uses the definitions and open-question passage in the pinned paper. Source admission elaboration is pending.",
+        "domains": "The ground set is finite, the representing endpoints and bound are real, and the witnesses are finite sets of partial orders encoded as duplicate-free linear lists on induced domains.",
+        "evidence": {
+          "audit_sha256": "c47d4ecbd96a2c1e63977de4115987ed66e8a398a257cbd2702cd065e25fe664",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cad0dd250636f8d5c421309c7a990fc1d9606c77f5b54568193962cdf5afdad9"
+        },
+        "nonvacuity": "A singleton and arbitrarily large finite chains admit proper interval representations. Each nonempty instance requires actual pair witnesses and at least one occurrence of every element.",
+        "preparer": "site-publication-97d80fa4d0bfb4043b7052003d7824b56d3a7c8d",
+        "reviewer": "site-review-eKSYBLkilNVJ51ZR6Jo2SenGVKdqzlydQkWrVtc2HNg",
+        "source_sha256": "971b7702f678d04f7dc5a5bd294c68e1a1e12fa255ded93bf2719c8b0d75961b",
+        "target_digest": "fb966ee73a5728ca2d087c5bacabdbbb36f763ee9bd37ad5b5e4f3277afc7ab9"
+      },
       "source": {
         "authors": [
           "Dominik Dürrschnabel",
@@ -38,7 +62,7 @@
         "revision": "97d80fa4d0bfb4043b7052003d7824b56d3a7c8d",
         "sha256": "971b7702f678d04f7dc5a5bd294c68e1a1e12fa255ded93bf2719c8b0d75961b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fb966ee73a5728ca2d087c5bacabdbbb36f763ee9bd37ad5b5e4f3277afc7ab9"
     }
   }
