@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-102423-8590-UniformRelativeDimensionBoundForIntervalOrders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a nonnegative real constant $C$ such that $\\operatorname{rdim}(P)\\le C$ for every finite interval order $P$? The same $C$ must work for all cardinalities and all interval orders.",
+          "title": "Is the relative dimension of interval orders uniformly bounded?",
+          "value": "The question asks whether the average number of occurrences per element in a local realizer can be bounded uniformly across all finite interval orders."
+        },
+        "zh": {
+          "statement": "是否存在一个非负实常数 $C$，使得每个有限区间序 $P$ 都满足 $\\operatorname{rdim}(P)\\le C$？同一个 $C$ 必须适用于任意基数的所有有限区间序。",
+          "title": "区间序的相对维数是否有统一上界？",
+          "value": "本题询问是否能用同一个常数约束所有有限区间序在各自局部实现族中的元素平均出现次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dominik Dürrschnabel",
+          "Jędrzej Hodor",
+          "Piotr Micek",
+          "Gerd Stumme",
+          "William T. Trotter"
+        ],
+        "locator": "Section Four, Question One, page nine",
+        "path": "README.md",
+        "prior_credit": "Dominik Dürrschnabel, Jędrzej Hodor, Piotr Micek, Gerd Stumme, and William T. Trotter posed the question in Relative Dimension of Posets.",
+        "revision": "97d80fa4d0bfb4043b7052003d7824b56d3a7c8d",
+        "sha256": "971b7702f678d04f7dc5a5bd294c68e1a1e12fa255ded93bf2719c8b0d75961b"
+      },
+      "state": "preparing",
+      "target_digest": "fb966ee73a5728ca2d087c5bacabdbbb36f763ee9bd37ad5b5e4f3277afc7ab9"
+    }
+  }
 }
