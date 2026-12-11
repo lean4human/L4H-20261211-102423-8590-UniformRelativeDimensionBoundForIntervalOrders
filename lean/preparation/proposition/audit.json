@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty ground set is included with zero cost. A singleton has relative dimension one and forces any valid uniform bound to be at least one.",
+      "clause": "uniform-bound",
+      "conclusion": "The target records the affirmative side of Question One, namely that one constant bounds relative dimension for the whole family.",
+      "definitions": "Relative dimension is the least average occurrence cost among local realizers. Multiplying the average bound by the size yields the witness inequality on nonempty ground sets.",
+      "dependencies": "The quantifier structure uses real nonnegativity, natural cardinalities and the remaining target clauses. It assumes no uniform bound from the paper.",
+      "hypotheses": "The universal domain comprises finite partial orders that admit a closed proper real interval representation. Their sizes and interval representations are unrestricted.",
+      "nonvacuity": "Singletons and finite chains admit proper interval representations at every positive size, so the antecedent is realized and can impose actual costs.",
+      "quantifiers": "One existential nonnegative real bound precedes the universal size and order quantifiers. All interval representations of a given order lead to the same obligation.",
+      "scope_and_credit": "Section Four, Question One of version one is the original question of Dürrschnabel, Hodor, Micek, Stumme, and Trotter. Theorem One covers canonical orders only.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cardinality zero has vacuous order axioms. At cardinality one reflexivity determines the unique relation and antisymmetry holds.",
+      "clause": "finite-posets",
+      "conclusion": "Every finite poset can be relabeled on the index type of its cardinality without changing incidence, local realizers or occurrence counts.",
+      "definitions": "A finite partial order is defined by reflexivity, antisymmetry and transitivity as in the basic definitions on page one.",
+      "dependencies": "The use of a finite index type gives a canonical finite carrier. Mathlib supplies index types and the target states the order axioms directly.",
+      "hypotheses": "The three implications require the stated order axioms. The subsequent interval representation condition selects the source family of interest.",
+      "nonvacuity": "Equality on a finite index type satisfies the axioms and overlapping proper intervals represent it, including in arbitrary positive cardinality.",
+      "quantifiers": "The universal quantifier ranges over each natural cardinality and every binary relation on the corresponding finite index type.",
+      "scope_and_credit": "Section One, subsection One fixes the finite-poset scope globally for the five authors’ Question One. This adds no size or width restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality supplies the diagonal. Distinct intervals that merely touch or overlap are incomparable, and the empty endpoint maps represent the empty order.",
+      "clause": "closed-interval-representation",
+      "conclusion": "The disjunction of equality and strict endpoint separation represents the reflexive order. The direction of the endpoint comparison agrees with precedence in the proof of Lemma Six.",
+      "definitions": "Each element is represented by a closed real interval with left endpoint strictly less than right endpoint. The right endpoint of the first interval must strictly precede the left endpoint of the second for strict order.",
+      "dependencies": "Section One gives the reflexive relation and the proof of Lemma Six uses strict separation. Together they resolve the missing diagonal in the printed comparison in Section Two.",
+      "hypotheses": "Representability is an antecedent attached to the same finite poset. Endpoint order uses real strict inequality and each interval is proper.",
+      "nonvacuity": "A singleton can use any proper interval. Proper disjoint intervals in increasing order give chains, and distinct touching intervals give a two-element antichain.",
+      "quantifiers": "For each eligible order there exist two real-valued endpoint functions. Properness holds for all elements and the order test holds for all ordered pairs.",
+      "scope_and_credit": "This is the interval-order definition for the five authors’ Question One. It imposes neither a density condition nor the canonical interval construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty list is a valid empty partial extension and adds zero cost. A singleton list gives its unique order with the sole reflexive comparison.",
+      "clause": "partial-linear-extensions",
+      "conclusion": "The lists encode precisely partial linear extensions of induced subposets in a local realizer. Conversely each such extension gives a unique list of its domain in order.",
+      "definitions": "A duplicate-free list gives a total order on its domain by index order. The forward implication of the intersection clause makes each such order extend the induced subposet.",
+      "dependencies": "The encoding uses membership, duplicate-free lists and ordered positions from Mathlib. Extension compatibility is supplied by the adjacent intersection clause.",
+      "hypotheses": "The list entries are elements of the same finite ground set. When an ordered pair from the poset appears together, the linked comparison clause preserves its order in every list.",
+      "nonvacuity": "Every finite poset has a full linear extension, which is in particular an admissible partial linear extension. Restricting an extension also gives admissible lists.",
+      "quantifiers": "Each admitted interval order can choose a finite set of lists. Every list is duplicate-free, and every pair of positions in a list is subject to the stated order test.",
+      "scope_and_credit": "The paper defines a partial linear extension in Section One, subsection Three. This encoding serves Question One and assumes no bound on the number of lists.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal forces singleton membership even when there are no distinct pairs. For the empty ground set coverage is vacuous.",
+      "clause": "pair-coverage",
+      "conclusion": "Coverage prevents the order test from relying on the absence of a common witness and gives at least one occurrence of every vertex on a nonempty ground set.",
+      "definitions": "The list membership predicates express containment of both elements in the domain of one partial linear extension.",
+      "dependencies": "Coverage uses only ordinary membership of elements in lists and lists in the finite family. The same chosen family is used in the cost clause.",
+      "hypotheses": "The coverage condition is imposed for each poset satisfying the interval order hypothesis. It is independent of whether the pair is comparable.",
+      "nonvacuity": "A family containing a full linear extension covers all pairs. For incomparable pairs the additional intersection clause governs the orientations.",
+      "quantifiers": "For every ordered pair of elements, including identical elements, a member of the chosen finite family must contain both entries.",
+      "scope_and_credit": "This is the explicit pair-existence requirement of Section One, subsection Three. It is retained in the source question’s local realizer definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal entries have equal positions by duplicate-freeness, so the diagonal is reflexive. The separate coverage clause still forces the diagonal to occur.",
+      "clause": "intersection-order",
+      "conclusion": "The forward direction preserves all comparable pairs and the reverse direction reflects the order. For an incomparable pair each of its two ordered tests must fail somewhere, giving both orientations.",
+      "definitions": "The index order expresses the non-strict order of a partial extension. Membership of both elements is encoded by the two equalities to list entries.",
+      "dependencies": "The condition relies on duplicate-free lists and coverage in the same family. It adds no condition from global dimension or local maximum frequency.",
+      "hypotheses": "With duplicate-free lists, each present element has one position. Lists omitting either element impose no comparison for that ordered pair.",
+      "nonvacuity": "For a two-element antichain, the two opposite full lists give both orientations and cover the diagonal, demonstrating the intended comparison test.",
+      "quantifiers": "For each ordered pair, the target compares its poset relation with the comparison at every pair of positions representing it in every family member.",
+      "scope_and_credit": "The biconditional is the common-domain comparison of Section One, subsection Three, used by the five authors’ relative-dimension question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the empty order, the empty family has zero cost and satisfies the inequality. For a singleton a one-element list attains the minimum cost one.",
+      "clause": "relative-occurrence-cost",
+      "conclusion": "The minimum average is at most the bound exactly when there exists a local realizer meeting this total-cost inequality. A finite poset admits a local realizer and the finite set of possible realizers ensures attainment.",
+      "definitions": "A duplicate-free list has length equal to its domain size. Summing the lengths counts all element occurrences, and the denominator of the source average is the cardinality of the whole poset.",
+      "dependencies": "The cost uses the finite sum of real-valued list lengths and real-valued cardinality. No upper bound or relative dimension theorem is imported.",
+      "hypotheses": "For positive cardinality its real image is positive and multiplying by it preserves the upper-bound direction. The zero-cardinality case is handled directly by zero cost.",
+      "nonvacuity": "Covering the diagonal in a nonempty poset forces at least one occurrence per element. All linear extensions of a finite poset form a local realizer, so the minimum is over a nonempty collection.",
+      "quantifiers": "For each eligible finite order the chosen family must satisfy the sum inequality with the same bound fixed before the order is chosen.",
+      "scope_and_credit": "Section One, subsection Four defines relative frequency and its minimization. The target uses average occurrence cost as in Question One and does not bound maximum multiplicity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cad0dd250636f8d5c421309c7a990fc1d9606c77f5b54568193962cdf5afdad9",
+  "repository": "lean4human/L4H-20261211-102423-8590-UniformRelativeDimensionBoundForIntervalOrders",
+  "reviewer_operation": "site-review-eKSYBLkilNVJ51ZR6Jo2SenGVKdqzlydQkWrVtc2HNg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original Question One on page nine and the surrounding text ask about the whole family of finite interval orders. The frozen manuscript and Lean proposition preserve the outer common bound, finite order axioms, proper closed interval representation, partial extensions on induced domains, explicit pair coverage, exact common-domain comparisons and total occurrence cost. The self-equality alternative restores the reflexive order on the diagonal while retaining the strict endpoint separation used on page four. On a nonempty carrier the minimum is attained and clearing the positive denominator gives the equivalent cost inequality. The empty carrier separately has zero relative dimension. Theorem One concerns canonical orders and Lemma Six uses density. The block constructions in the fixed Trureturing dossier address the different Question Four.",
+  "source_digest": "971b7702f678d04f7dc5a5bd294c68e1a1e12fa255ded93bf2719c8b0d75961b",
+  "target_id": "proposition"
+}

@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a nonnegative real constant $C$ such that $\\operatorname{rdim}(P)\\le C$ for every finite interval order $P$? The same $C$ must work for all cardinalities and all interval orders.",
+      "id": "uniform-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ upperBound : ℝ, 0 ≤ upperBound ∧\n    ∀ (cardinality : ℕ) (posetLE : Fin cardinality → Fin cardinality → Prop),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite poset $P$ is an interval order",
+      "id": "finite-posets",
+      "lean_fragment": "    ∀ (cardinality : ℕ) (posetLE : Fin cardinality → Fin cardinality → Prop),\n      (∀ x, posetLE x x) →\n      (∀ x y, posetLE x y → posetLE y x → x = y) →\n      (∀ x y z, posetLE x y → posetLE y z → posetLE x z) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite poset $P$ is an interval order if there are real endpoints $a_x<b_x$ for each $x\\in P$ such that the closed intervals $[a_x,b_x]$ represent its order by\n$$\nx\\le_P y\\quad\\Longleftrightarrow\\quad x=y\\ \\text{or}\\ b_x<a_y.\n$$\nThe strict endpoint comparison represents strict precedence between distinct elements. Equality supplies the diagonal.",
+      "id": "closed-interval-representation",
+      "lean_fragment": "      (∃ leftEndpoint rightEndpoint : Fin cardinality → ℝ,\n        (∀ x, leftEndpoint x < rightEndpoint x) ∧\n        (∀ x y, posetLE x y ↔ x = y ∨ rightEndpoint x < leftEndpoint y)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A partial linear extension $M$ is a linear extension of the subposet induced by its domain.",
+      "id": "partial-linear-extensions",
+      "lean_fragment": "      ∃ linearExtensions : Finset (List (Fin cardinality)),\n        (∀ orderedElements ∈ linearExtensions, orderedElements.Nodup) ∧\n        (∀ x y, ∃ orderedElements ∈ linearExtensions, x ∈ orderedElements ∧ y ∈ orderedElements) ∧\n        (∀ x y, posetLE x y ↔\n          ∀ orderedElements ∈ linearExtensions, ∀ (i j : Fin orderedElements.length),\n            orderedElements.get i = x → orderedElements.get j = y → i ≤ j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each pair $x,y\\in P$, including $x=y$, belongs to the domain of some member",
+      "id": "pair-coverage",
+      "lean_fragment": "        (∀ x y, ∃ orderedElements ∈ linearExtensions, x ∈ orderedElements ∧ y ∈ orderedElements) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nx\\le_P y\\quad\\Longleftrightarrow\\quad\nx\\le_M y\\ \\text{for every }M\\in\\mathcal L\\text{ whose domain contains both }x\\text{ and }y.\n$$",
+      "id": "intersection-order",
+      "lean_fragment": "        (∀ x y, posetLE x y ↔\n          ∀ orderedElements ∈ linearExtensions, ∀ (i j : Fin orderedElements.length),\n            orderedElements.get i = x → orderedElements.get j = y → i ≤ j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For nonempty $P$, the relative dimension is the minimum of $\\frac{\\sum_{M\\in\\mathcal L}|M|}{|P|}$ over local realizers, where $|M|$ is the cardinality of the domain of $M$. The empty poset has relative dimension zero.",
+      "id": "relative-occurrence-cost",
+      "lean_fragment": "        Finset.sum linearExtensions (fun orderedElements => (orderedElements.length : ℝ)) ≤ upperBound * (cardinality : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-97d80fa4d0bfb4043b7052003d7824b56d3a7c8d",
+  "reading": {
+    "en": {
+      "contribution": "The formalization asks for one nonnegative real bound valid for every finite interval order. It expresses the average bound through the total length of a set of partial linear extensions and retains the convention for the empty poset.",
+      "credit": "Dominik Dürrschnabel, Jędrzej Hodor, Piotr Micek, Gerd Stumme, and William T. Trotter posed this as Question One in Section Four of Relative Dimension of Posets, preprint version one.",
+      "motivation": "Relative dimension measures the smallest average number of appearances per element in a local realizer. The paper bounds it for canonical interval orders, and the failure of monotonicity under induced subposets leaves the question for all finite interval orders open in version one.",
+      "statement": "Does there exist a nonnegative real constant $C$ such that $\\operatorname{rdim}(P)\\le C$ for every finite interval order $P$? The same $C$ must work for all cardinalities and all interval orders.",
+      "title": "Is the relative dimension of interval orders uniformly bounded?"
+    },
+    "zh": {
+      "contribution": "形式化保留了对所有有限区间序通用的同一个非负实数上界，用部分线性扩张集的列表长度总和表达平均出现次数的约束，并保留了空偏序集的约定。",
+      "credit": "Dominik Dürrschnabel、Jędrzej Hodor、Piotr Micek、Gerd Stumme 和 William T. Trotter 在《偏序集的相对维数》预印本第一版第四节第一问共同提出本题。",
+      "motivation": "相对维数是在所有局部实现族中，元素平均出现次数所能达到的最小值。论文给出了典范区间序的统一上界。由于相对维数对子偏序不具有单调性，第一版仍把所有有限区间序是否有统一上界列为开放问题。",
+      "statement": "是否存在一个非负实常数 $C$，使得每个有限区间序 $P$ 都满足 $\\operatorname{rdim}(P)\\le C$？同一个 $C$ 必须适用于任意基数的所有有限区间序。",
+      "title": "区间序的相对维数是否有统一上界？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-102423-8590-UniformRelativeDimensionBoundForIntervalOrders",
+  "review_scope": {
+    "boundary_cases": "The empty ground set has relative dimension zero and a zero-cost witness. Singleton coverage is mandatory, equality supplies the diagonal, and touching or overlapping distinct intervals are incomparable.",
+    "correspondence": {
+      "conclusion": "A single nonnegative real upper bound must suffice for every eligible order. This is expressed by a local realizer whose total length is at most that bound times the size of the order.",
+      "correspondence": "Finite relabeling by cardinality preserves the inputs. A duplicate-free list gives the index order of its induced domain, and on nonempty orders the witness inequality is equivalent to bounding the minimum relative frequency.",
+      "definitions": "The source definitions cover finite induced subposets, partial linear extensions, pair-covering local realizers, and the least average number of occurrences. The interval representation uses proper closed real intervals with strict separation for distinct comparable elements.",
+      "hypotheses": "Finite cardinality and the three partial order axioms determine the domain. The existence of a proper interval representation is the only family hypothesis.",
+      "reviewer": "site-review-eKSYBLkilNVJ51ZR6Jo2SenGVKdqzlydQkWrVtc2HNg",
+      "scope": "The proposition is the affirmative direction of the full independent Question One. The canonical-order theorem, the dense-order lemma and the question on connected cover-graph blocks have different scopes.",
+      "source_statement": "Section Four, Question One, page nine asks whether relative dimension is bounded for the family of all interval orders. The source version is the September 2026 first preprint."
+    },
+    "dependencies": "The Lean text imports Mathlib and states one proposition using standard finite index types, lists, finite sets and real arithmetic. The correspondence uses the definitions and open-question passage in the pinned paper. Source admission elaboration is pending.",
+    "domains": "The ground set is finite, the representing endpoints and bound are real, and the witnesses are finite sets of partial orders encoded as duplicate-free linear lists on induced domains.",
+    "nonvacuity": "A singleton and arbitrarily large finite chains admit proper interval representations. Each nonempty instance requires actual pair witnesses and at least one occurrence of every element.",
+    "preparer": "site-publication-97d80fa4d0bfb4043b7052003d7824b56d3a7c8d",
+    "reviewer": "site-review-eKSYBLkilNVJ51ZR6Jo2SenGVKdqzlydQkWrVtc2HNg",
+    "source_sha256": "971b7702f678d04f7dc5a5bd294c68e1a1e12fa255ded93bf2719c8b0d75961b",
+    "target_digest": "fb966ee73a5728ca2d087c5bacabdbbb36f763ee9bd37ad5b5e4f3277afc7ab9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dominik Dürrschnabel",
+      "Jędrzej Hodor",
+      "Piotr Micek",
+      "Gerd Stumme",
+      "William T. Trotter"
+    ],
+    "locator": "Section Four, Question One, page nine",
+    "path": "README.md",
+    "prior_credit": "Dominik Dürrschnabel, Jędrzej Hodor, Piotr Micek, Gerd Stumme, and William T. Trotter posed the question in Relative Dimension of Posets.",
+    "revision": "97d80fa4d0bfb4043b7052003d7824b56d3a7c8d",
+    "sha256": "971b7702f678d04f7dc5a5bd294c68e1a1e12fa255ded93bf2719c8b0d75961b"
+  },
+  "source_digest": "971b7702f678d04f7dc5a5bd294c68e1a1e12fa255ded93bf2719c8b0d75961b",
+  "sources": {
+    "README.md": {
+      "sha256": "971b7702f678d04f7dc5a5bd294c68e1a1e12fa255ded93bf2719c8b0d75961b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ upperBound : ℝ, 0 ≤ upperBound ∧\n    ∀ (cardinality : ℕ) (posetLE : Fin cardinality → Fin cardinality → Prop),\n      (∀ x, posetLE x x) →\n      (∀ x y, posetLE x y → posetLE y x → x = y) →\n      (∀ x y z, posetLE x y → posetLE y z → posetLE x z) →\n      (∃ leftEndpoint rightEndpoint : Fin cardinality → ℝ,\n        (∀ x, leftEndpoint x < rightEndpoint x) ∧\n        (∀ x y, posetLE x y ↔ x = y ∨ rightEndpoint x < leftEndpoint y)) →\n      ∃ linearExtensions : Finset (List (Fin cardinality)),\n        (∀ orderedElements ∈ linearExtensions, orderedElements.Nodup) ∧\n        (∀ x y, ∃ orderedElements ∈ linearExtensions, x ∈ orderedElements ∧ y ∈ orderedElements) ∧\n        (∀ x y, posetLE x y ↔\n          ∀ orderedElements ∈ linearExtensions, ∀ (i j : Fin orderedElements.length),\n            orderedElements.get i = x → orderedElements.get j = y → i ≤ j) ∧\n        Finset.sum linearExtensions (fun orderedElements => (orderedElements.length : ℝ)) ≤ upperBound * (cardinality : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "fb966ee73a5728ca2d087c5bacabdbbb36f763ee9bd37ad5b5e4f3277afc7ab9"
+  },
+  "target_id": "proposition"
+}
